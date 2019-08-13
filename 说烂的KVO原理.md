@@ -72,7 +72,7 @@ KVO在子类中重写了被观察属性的setter方法，其实是利用了willC
 
 下图可以清楚的看出KVO调用栈的顺序：
 
-![](https://upload-images.jianshu.io/upload_images/270478-9e478d93384890c2.jpg)<br>
+![](https://github.com/doudoudie/iOSTalks/blob/master/iOSTalks/images/1565693247658.jpg)<br>
 
 而重写子类中属性的setter方法是这样的：
 
