@@ -122,7 +122,7 @@ NSLog打印出的结果如下：
 
 ```
 
-结论： 两者的效果是一样的。在用法上KeyPath,除了对当前对象的属性进行访问外，还可以通过“.”运算符逐层访问对象熟悉。
+结论： 两者的效果是一样的。在用法上KeyPath,除了对当前对象的属性进行访问外，还可以通过“.”运算符逐层访问对象属性。
 
 ### 原理
 
@@ -202,13 +202,19 @@ NSLog打印出的结果如下：
 
 ![](https://github.com/doudoudie/iOSTalks/blob/master/iOSTalks/images/kvc_setValue5.png)
 
-##### 2、KVC取值的实现
+#### 2、KVC取值的实现
 
+KVC在调用取值的方法时，方法查找的执行步骤同赋值如出一辙, 见下图：
 
+![](https://github.com/doudoudie/iOSTalks/blob/master/iOSTalks/images/kvc_valuefor.png)
 
+具体的验证代码见iOSTalks工程
 
+### 参考
 
+https://www.jianshu.com/p/351fde2a7cc9
 
-
+<br>
+<br>
 
 
