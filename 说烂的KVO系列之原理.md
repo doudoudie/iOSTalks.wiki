@@ -39,7 +39,7 @@
 }
 
 ```
-
+  
 DC_KVOObject类中的printObjctInfo实现如下:
 
 ```Objective-C
@@ -51,7 +51,7 @@ DC_KVOObject类中的printObjctInfo实现如下:
 }
 
 ```
-
+  
 printObjctInfo中输出的结构是：
 
 ```Objective-C
@@ -62,7 +62,7 @@ printObjctInfo中输出的结构是：
 2019-08-13 15:44:01.697840+0800 iOSTalks[56513:3132193] 监听移除后:isa DC_KVOObject - supper class NSObject
 
 ```
-
+  
 根据以上打印结果 不难看出：<br>
 在注册完观察者模式之后，isa指向动态创建的子类NSKVONotifying_DC_KVOObject，在删除观察者模式之后又变回原来的DC_KVOObject。
 
