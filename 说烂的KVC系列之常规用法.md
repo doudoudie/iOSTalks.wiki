@@ -208,7 +208,7 @@ KVC在调用取值的方法时，方法查找的执行步骤同赋值如出一�
 
 ![](https://github.com/doudoudie/iOSTalks/blob/master/iOSTalks/images/kvc_valuefor.png)
 
-具体的验证代码见iOSTalks工程
+具体的验证代码见[iOSTalks](https://github.com/doudoudie/iOSTalks/tree/master/iOSTalks)工程
 
 ### 参考
 
