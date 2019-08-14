@@ -79,12 +79,33 @@ KVO在子类中重写了被观察属性的setter方法，其实是利用了willC
 ```Objective-C
 - (void)setName:(NSString *)newName {
     [self willChangeValueForKey:@"name"];
-    [super setValue:newName forKey:@"name"];
+    [super setName:newName];
     [self didChangeValueForKey:@"name"];
 }
 ```
 
-
-
-### 集合对象的监听
-
+#### 3、 手动调用KVO
+KVO在属性发生改变时是自动被调用的。我们在一些特殊的需求下，需要手动来触发调用KVO，这又是咋样的呢？
+```Objective-C
+- (void)setName:(NSString *)name {
+    if(![name isEqualToString:_name]){
+        [self willChangeValueForKey:@"name"];
+        _name = name;
+        [self didChangeValueForKey:@"name"];
+    }
+}
+```
+如上，只有在name值发生改变的时候 才需要去重新调用KVO触发回调。 
+这样的手动调用KVO还有一个前提：<br>
+就是需要重写系统的类方法 automaticallyNotifiesObserversForKey 来判断需要手动调用的key值返回NO即可。
+```Objective-C
++ (BOOL)automaticallyNotifiesObserversForKey:(NSString *)key{
+    BOOL automatic = NO;
+    if ([key isEqualToString:@"name"]) {
+        automatic = NO;
+    }else {
+        automatic = [super automaticallyNotifiesObserversForKey:key];
+    }
+    return automatic;
+}
+```
