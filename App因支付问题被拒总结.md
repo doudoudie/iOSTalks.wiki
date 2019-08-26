@@ -1,3 +1,284 @@
 
 ## App因支付问题被拒总结
+俗话说的好："常在河边走, 哪有不湿的鞋"。历经2年多的和Apple Store的“斗志斗勇”， 最终还是以App整改支付功能而告终。
+其中的缘由和心酸容我一一道来。
 
+### 项目背景
+我们做的是垂直领域的产品，所以也夹杂着一些社交的功能。虽然说不是纯社交，但其中的戏份也是相当的足，可谓是集主流产品的社交功能于一身。除了基本的IM功能，还有社区打赏、直播、精品课堂、圈子会员等等。
+
+在我们的平台存在着一种叫“学币”的虚拟的币, ta可以在我们的平台内部通过一些社交属性来流通转换。
+
+打赏：所以在社区里，你可以用学币打赏别人，也可以用学币来定向(在社区@具体的其他用户)提问。<br>
+直播：你也可以用学币来支付一场收费直播。当然，你也可以直接微信支付这场收费直播。<br>
+精品课堂：类似其他产品讲堂的概念，直播+图文的互动方式。也是收费功能，学币和微信两种支付方式。<br>
+圈子会员：圈子类似于钉钉这种有组织结构的交流群。 有些圈子的圈主设置了进圈需要按周期收费的。这个更狠: 直接只支持微信支付，产品的理由是要给圈主提现，而我们学币是不支持提现的，最多最多是在我们的学币商城里兑换给礼品。可我们学币商城对接的是jd商城, iPhoneX都兑的妥妥的 <br>
+
+基于以上的社交元素, 学币不能只出不进呀，对了，我们还提供有充值功能：学币充值。当然前期也是直接微信充值咯。 细说还有一种学币的来源就是：平台搞活动，参与者根据活动规则会有一定的学币奖励。
+
+### “斗志斗勇”的心酸
+介绍完了项目的背景，就来细细说下 几次被拒的经历。
+太远的被拒记录已经无法找得到了, 我们就从今年初的开始说起吧。
+
+#### 第一次被拒  2019-1-21 <br>
+ 从钉钉的群聊记录来看，时间是 2019-1-21 09:48 我创建了一个审核被拒的群， 拉进的是产品、测试、总监等几位大佬。<br>
+被拒的原因：
+
+```Objective-C
+Guideline 3.1.1 - Business - Payments - In-App Purchase
+
+We noticed that your app allows users to "tip" the digital content creators in your app with a mechanism other than the in-app purchase API, which is not appropriate for the App Store.
+
+Next Steps
+
+To resolve this issue, please revise your app to use the in-app purchase API to pay for these sorts of transactions. Please note that while guideline 3.2.1(vii) of the App Store Review Guidelines allows individual users to give a monetary gift to another individual user without using in-app purchase, that gift must not be connected to or associated at any point in time with receiving digital content or services.
+
+While the payment system that you have included may conduct the transaction outside of the app, if the purchasable content, functionality, or services are intended to be consumed within the app, they must be purchased through in-app purchase - unless it is of the type referenced in guideline 3.1.3 of the App Store Review Guidelines.
+
+Please see attached screenshots for details
+
+```
+
+这次被拒还给了2张截图，说的就是我们打赏的问题。然后我们组织了下语言，答复他们的如下：
+
+```Objective-C
+尊敬的苹果审核团队：<br>
+感谢你们的耐心审核 对于你们提到的关于3.1.1的审核条款 我们回复如下：<br>
+    对于学币的来源以及使用流程 我们在app “我->学币”一栏里有明确的获取方式：<br>
+    (1) 邀请好友注册可得学币<br>
+    (2) 参与悬赏提问 满足提问条件者可得<br>
+    (3) 参与医生圈活动 满足条件者可得<br>
+  以上方式都是对用户得一种激励 平台奖励种子用户为平台创造真实有价值的内容的方式<br>
+  与此同时 用户获取得到的学币在我们提供的积分商城里消费以及在社区内对自己有价值得主贴文章进行打赏 类似微信得作者打赏 同样是鼓励社区产生多的原创、有价值得内容。app内没有提供接口或者功能来让用户自己充值。<br>
+
+```
+
+看到最后一句话了嘛？ 我自己写的时候都是胆战心惊的，因为我们的的确确的有充值功能，只是给到苹果审核的2个账号,我们把功能隐藏了的。但是就这样的回复了他们。
+
+过了1-2天，苹果有回复了：
+
+```Objective-C
+
+Dear Developer:
+
+Thank you for the clarification.
+
+Can you confirm if users can cash-out 学币 to receive money?
+
+Best Regards,
+App Store Review
+
+```
+
+然后我们又开始“苦口婆心”的解释我们的学币：
+
+```Objective-C
+尊敬的苹果审核团队：
+感谢你们的反馈！
+
+首先，我可以非常明确的说明 我们的学币用户是不能提现收到钱的。
+用户的学币只有以下2种使用途径：
+   1、只能打赏给别的用户在社区发的高质量帖子 
+   2、在我们自己的积分商场(发现-积分商城)里兑换礼品
+
+```
+
+然后1月24, App就这样神奇的被审核通过了。
+
+#### 第二次被拒： 3月25 <br>
+
+具体的被拒的原因没有在群里里找到记录, 但是从组织语言的措辞上可以看出, 也是因为学币的问题被拒绝：
+
+```Objective-C
+尊敬的苹果审核团队：<br>
+感谢你们的耐心审核 对于你们提到的关于3.1.1的审核条款 其实在我们之前的版本中已经为你们做了答疑。<br>
+我们的回复如下：<br>
+1、 对于学币的来源以及使用流程 我们在app “我->学币”一栏里有明确的获取方式：<br>
+    (1) 邀请好友注册可得学币<br>
+    (2) 参与悬赏提问 满足提问条件者可得<br>
+    (3) 参与医生圈活动 满足条件者可得<br>
+  以上方式都是对用户得一种激励 平台奖励种子用户为平台创造真实有价值的内容的方式<br>
+  与此同时 用户获取得到的学币在我们提供的积分商城里消费以及在社区内对自己有价值得主贴文章进行打赏 类似微信得作者打赏 同样是鼓励社区产生多的原创、有价值得内容。app内没有提供接口或者功能来让用户自己充值。<br>
+
+```
+
+应该是26号早上又被苹果追问其他问题，然后在措辞上做了点修改就有提交了。
+
+```Objective-C
+
+尊敬的苹果审核团队：
+感谢你们的耐心审核 对于你们提到的关于3.1.1的审核条款 其实在我们的1.9.8的版本中已经为你们做了答疑。
+我们的回复如下：
+打赏功能，是用户在社区内对自己有价值的帖子自愿进行打赏，帖子作者会得到相应的学币，不打赏也可以正常阅读帖子。打赏行为是用户对用户之间的一种互动，App本身不参与任何收益行为，类似微信的作者打赏，同样是鼓励社区产生多的原创、有价值的内容。
+1、 对于学币的来源以及使用流程 我们在app “我->学币”一栏里有明确的获取方式：
+    (1) 邀请好友注册可得学币
+    (2) 参与悬赏提问 满足提问条件者可得
+    (3) 参与医生圈活动 满足条件者可得
+  以上方式都是对用户得一种激励 平台奖励种子用户为平台创造真实有价值的内容的方式 
+  与此同时，用户获取得到的学币可以在我们提供的积分商城里兑换，App内没有提供功能来让用户提现或充值。
+
+```
+
+28号早上又被苹果追问：
+
+```Objective-C
+
+Hello,
+
+Thank you for your response.
+
+Regarding the 3.1.1 issue, please revise your app to use the in-app purchase API to pay for these sorts of transactions. Please note that while guideline 3.2.1(vii) of the App Store Review Guidelines allows individual users to give a monetary gift to another individual user without using in-app purchase, that gift must not be connected to or associated at any point in time with receiving digital content or services.
+
+While the payment system that you have included may conduct the transaction outside of the app, if the purchasable content, functionality, or services are intended to be consumed within the app, they must be purchased through in-app purchase - unless it is of the type referenced in guideline 3.1.3 of the App Store Review Guidelines.
+
+We look forward to reviewing your resubmission
+
+```
+
+我们在多次解释无果的情况下, 不得不做点改动了, 说到要做成内购充值的方式。那群可爱的产品们，三句不离：要申请，苹果的抽成太大了，他们做不了主。
+
+好! 那我就自己改。 
+
+这次只是真对审核账号做了内购。 之前是真对审核账号隐藏充值功能。然后更改了代码,修改了措辞，再次提交审核。
+
+```Objective-C
+
+尊敬的苹果审核团队：
+感谢你们的耐心审核 对于你们提到的关于3.1.1的审核条款 其实在刺版本新提交的build做了如下更改:
+
+1、在我的页签 -> 学币 菜单进入，增加了“学币充值” 功能
+2、进入学币充值菜单以后 使用了IAP的方式来进行的充值
+3、如此得来的学币 即可以正常的打赏
+
+```
+
+这波交织就这样结束了！App又一次侥幸审核通过， 我在群聊里还@所有人：“以后我们的App审核可以横着走了” 。
+
+#### 第三次被拒： 7月11 <br>
+
+被拒的原因如下：
+
+```Objective-C
+
+Guideline 2.3.1 - Performance
+
+We discovered that your app contains hidden features. Attempting to hide features, functionality or content in your app is considered egregious behavior and can lead to removal from the Apple Developer Program.
+
+Specifically, we found that your app includes AliPay (支付寶), which provides access to external payment mechanisms and enables the purchase of content, services, or functionality by means other than the in-app purchase API.
+
+If you feel that we have misunderstood how your app functions and that your app is compliant with the App Store Review Guidelines, please reply to this message in Resolution Center to explain how this feature works.
+
+The next submission of this app may require a longer review time, and this app will not be eligible for an expedited review until this issue is resolved.
+
+Next Steps
+
+- Review the Performance section of the App Store Review Guidelines.
+- Ensure your app, as well as any third-party code and SDKs implemented in your app, are compliant with all sections of the App Store Review Guidelines and the Terms & Conditions of the Apple Developer Program.
+- Revise or remove the hidden features from your app. Once your app is fully compliant, resubmit your app for review.
+
+Submitting apps designed to mislead or harm customers or evade the review process may result in the termination of your Apple Developer Program account. Review the Terms & Conditions of the Apple Developer Program to learn more about our policies regarding termination.
+
+```
+
+因为我们自己本身是心虚的，一提到支付的问题就没谱。第一次幸好说的是发现我们有alipay(支付宝)的功能。 然后所有代码，发现有一个第三方的红包的功能里有关于支付宝的SDK。 反正我们也不用红包功能里，就连同第三方SDK一并给删除了。
+
+更改了下代码就有提交了, 然后解释说：
+
+```Objective-C
+
+尊敬的审核团队：
+我们的app中并没有使用到 Alipay(支付宝)的任何功能。只是之前有一个第三方的红包的功能里面有这个 现在这个第三方红包已经完全被我们给移除了。
+
+```
+
+#### 第四次被拒： 7月16 <br>
+
+```Objective-C
+
+Guideline 2.3.1 - Performance
+
+We discovered that your app contains hidden features. Attempting to hide features, functionality or content in your app is considered egregious behavior and can lead to removal from the Apple Developer Program.
+
+Specifically, we found that your app includes AliPay (支付寶), which provides access to external payment mechanisms and enables the purchase of content, services, or functionality by means other than the in-app purchase API.
+
+If you feel that we have misunderstood how your app functions and that your app is compliant with the App Store Review Guidelines, please reply to this message in Resolution Center to explain how this feature works.
+
+The next submission of this app may require a longer review time, and this app will not be eligible for an expedited review until this issue is resolved.
+
+Next Steps
+
+- Review the Performance section of the App Store Review Guidelines.
+- Ensure your app, as well as any third-party code and SDKs implemented in your app, are compliant with all sections of the App Store Review Guidelines and the Terms & Conditions of the Apple Developer Program.
+- Revise or remove the hidden features from your app. Once your app is fully compliant, resubmit your app for review.
+
+Submitting apps designed to mislead or harm customers or evade the review process may result in the termination of your Apple Developer Program account. Review the Terms & Conditions of the Apple Developer Program to learn more about our policies regarding termination.
+
+```
+
+我们发现这次和上一次的原因完全一样。 我又排查下代码，承认了上一次只是去除了alipay的SDK, 代码中还遗留一些很早之前应该支付宝的关键词代码, 比如支付方式：支付宝。 回调里也有“alipay” 这样的字符串比较逻辑判断。
+
+删除了关键词代码, 然后解释说：
+
+```Objective-C
+尊敬的审核团队：
+我们的app中并没有使用到 Alipay(支付宝)的任何功能。只是之前有一个第三方的红包的功能里面有这个 现在这个第三方红包已经完全被我们给移除了。
+今天又重新检查代码 发现有一处遗落的代码发现了AliPay (支付寶) 这样的关键词 现在也被我移除了。
+```
+
+#### 第五次被拒： 7月27 <br>
+
+```Objective-C
+Guideline 2.3.1 - Performance
+
+We discovered that your app contains hidden features. Attempting to hide features, functionality or content in your app is considered egregious behavior and can lead to removal from the Apple Developer Program.
+
+Specifically, we found that your app includes AliPay (支付寶), which provides access to external payment mechanisms and enables the purchase of content, services, or functionality by means other than the in-app purchase API.
+
+If you feel that we have misunderstood how your app functions and that your app is compliant with the App Store Review Guidelines, please reply to this message in Resolution Center to explain how this feature works.
+
+The next submission of this app may require a longer review time, and this app will not be eligible for an expedited review until this issue is resolved.
+
+Next Steps
+
+- Review the Performance section of the App Store Review Guidelines.
+- Ensure your app, as well as any third-party code and SDKs implemented in your app, are compliant with all sections of the App Store Review Guidelines and the Terms & Conditions of the Apple Developer Program.
+- Revise or remove the hidden features from your app. Once your app is fully compliant, resubmit your app for review.
+
+Submitting apps designed to mislead or harm customers or evade the review process may result in the termination of your Apple Developer Program account. Review the Terms & Conditions of the Apple Developer Program to learn more about our policies regarding termination.
+```
+
+再次因为这个问题被拒，我实在是找不到原因所在,就直接回复了他：
+
+```Objective-C
+审核员你好：
+1、我们的app中之前确实残留有一些工具类或者公共类里包含有alipay这样的关键词，但在这两次被拒的过程中，已经完全移除了这些已经完全不在使用的功能。 现在app被打回 说有关于alipay的功能，我们多次进行详细分析排查，并未在app中找到关于alipay的功能，所以还烦请贵方能够提供详细的关于alipay功能说明，能有相应的截图附件最好不过。 这样我们也能更明确的移除alipay功能来保证审核的规则 。
+2、关于内购，我们app内确实是用了app的内购来充值的。 关于功能的路径是：我的 -学币-学币充值。 这里的功能用的就是内购充值，然后才可以做打赏、学币商城兑换等功能操作。
+```
+
+然后8月1号的时候，他回复我：
+
+```Objective-C
+Hello,
+
+Thank you for your reply.
+
+We continue to find that the app utilizes third-party payment mechanisms, such as AliPay (支付寶). To resolve this issue, it would be appropriate to remove all third-party payment mechanisms from the app. Alternatively, if you believe this mechanism to be used in a manner that is compliant, please reply to this message in Resolution Center to explain how this feature works.
+
+Deliberate disregard of the App Store Review Guidelines and attempts to deceive users or undermine the review process are unacceptable and is a direct violation Section 3.2(f) of the Apple Developer Program License Agreement. Continuing to violate the Terms & Conditions of the Apple Developer Program will result in the termination of your account, as well as any related or linked accounts, and the removal of all your associated apps from the App Store.
+
+We look forward to reviewing your resubmitted app.
+
+Best regards,
+
+App Store Review
+```
+
+这个时候 他们给的原因里提到的是：such as AliPay (支付寶)， 不在是之前的 : we found that your app includes AliPay (支付寶)
+
+由于我的疏忽，病没有仔细阅读他们的反馈原因，我再次回复他:
+
+```Objective-C
+审核员你好：
+我们移除了所有关于alipay的关键字,就连一些原来在注释里的词都删了的。如果你们还是有发现，烦请能有相应的截图附件。 这样我们也能更明确的移除alipay功能来保证审核的规则。
+```
+
+### App上关于支付功能的改动
