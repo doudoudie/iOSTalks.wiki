@@ -186,7 +186,7 @@ Submitting apps designed to mislead or harm customers or evade the review proces
 ```Objective-C
 
 尊敬的审核团队：
-我们的app中并没有使用到 Alipay(支付宝)的任何功能。只是之前有一个第三方的红包的功能里面有这个 现在这个第三方红包已经完全被我们给移除了。
+我们的app中并没有使用到 Alipay(支付宝)的任何功能。只是之前有一个第三方的红包的功能里面包含了alipay的SDK。现在这个第三方红包已经完全被我们给移除了。
 
 ```
 
@@ -220,7 +220,7 @@ Submitting apps designed to mislead or harm customers or evade the review proces
 
 ```Objective-C
 尊敬的审核团队：
-我们的app中并没有使用到 Alipay(支付宝)的任何功能。只是之前有一个第三方的红包的功能里面有这个 现在这个第三方红包已经完全被我们给移除了。
+我们的app中并没有使用到 Alipay(支付宝)的任何功能。只是之前有一个第三方的红包的功能里面包含了alipay的SDK。现在这个第三方红包已经完全被我们给移除了。
 今天又重新检查代码 发现有一处遗落的代码发现了AliPay (支付寶) 这样的关键词 现在也被我移除了。
 ```
 
@@ -274,11 +274,59 @@ App Store Review
 
 这个时候 他们给的原因里提到的是：such as AliPay (支付寶)， 不在是之前的 : we found that your app includes AliPay (支付寶)
 
-由于我的疏忽，病没有仔细阅读他们的反馈原因，我再次回复他:
+由于我的疏忽，并没有仔细阅读他们的反馈原因，再次回复他:
 
 ```Objective-C
 审核员你好：
 我们移除了所有关于alipay的关键字,就连一些原来在注释里的词都删了的。如果你们还是有发现，烦请能有相应的截图附件。 这样我们也能更明确的移除alipay功能来保证审核的规则。
 ```
 
+随着被审核的时间逐渐拉长且App一直通不过审核(此次提交审核已经持续20余天)，天天都有产品经理，运营，项目经理等人询问进度。 由于知道Apple的审核一般在我们的晚上进行,所以每天半夜醒来2次查看审核状态。和Boos在洗手间偶遇，都被问及进度和原因。那段时间，压力之大真不是盖的。 
+
+估计是被产品、运营等追问的太频繁。 我终于被总监叫去办公室问话。 一番解释之后，总监明确表示：再被拒绝以后，找他一起协商方案。 
+
+#### 第六次被拒： 8月18 <br>
+
+```Objective-C
+Hello,
+ 
+We are writing to let you know the results of your appeal for your app, 医生圈-真实的医生家园.
+
+The App Review Board evaluated your app and determined that the original rejection feedback is valid.
+
+2.3.1 - Performance
+We continue to discover that your app contains hidden tipping features. It would be appropriate to remove this feature before resubmission.
+
+In addition, the following issue/s were also discovered during our evaluation:
+
+Guideline 3.1.1 - Business - Payments - In-App Purchase
+  We noticed that your app allows users to "tip" the digital content creators in your app with a mechanism other than the in-app purchase API, which is not appropriate for the App Store.  Next Steps  To resolve this issue, please revise your app to use the in-app purchase API to pay for these sorts of transactions. Please note that while guideline 3.2.1(vii) of the App Store Review Guidelines allows individual users to give a monetary gift to another individual user without using in-app purchase, that gift must not be connected to or associated at any point in time with receiving digital content or services.  While the payment system that you have included may conduct the transaction outside of the app, if the purchasable content, functionality, or services are intended to be consumed within the app, they must be purchased through in-app purchase - unless it is of the type referenced in guideline 3.1.3 of the App Store Review Guidelines. 
+Please note that all appeal results are final. We encourage you to make the necessary changes to this app to bring into compliance with the App Store Review Guidelines, and resubmit it for review.
+
+Best regards,
+Leo
+App Review Board
+```
+
+半夜收到被拒的状态变更，恰逢又是周末。早上6点多发信息给总监说,让他看下被拒的问题，然后周一商量方案。<br><br>
+
+
 ### App上关于支付功能的改动
+ 
+周一被一顿狠批, 其实从上一次被拒说的就不是支付宝的问题了。<br>
+几次三番的说我们有第三方支付，说我们有隐藏的功能。根据以往的经验，解释下就行了。这次持续这么久不给过，看来解释是不起作用了。只能我们自己整改代码了，并且时间上也再耽误不得了, 一个创业公司的App一个多月审核不过，什么概念？ 简直要命呀。<br>
+决定了要改成内购的方式以后。那么有些产品设计上的问题就要找产品经理们协商了。<br>
+原来用微信方式支付的功能，都只能改成通过扣学币的方式支付了。尤其学币充值，苹果的内购更要30%提成，这更得找更高管理层沟通。<br>
+
+中间还有个小插曲: 我们用的微信登录和分享都是完整版本的微信SDK，那么还有一个不完整版的就是NoPay版本的。<br>
+当时就一直在考虑，我们可以不用支付，但是分享不能没有吧。这要是在没有了还不被运营打死。<br>
+之前没太关注微信还有NoPay版本的SDK，这其中也还纠结了很久。后来还是总监找的一个帖子说游戏公司的内购和分享是如何如何做的？ 才知道微信还有NoPay版本的SDK。
+
+最后的最后: 更换了微信SDK,增加了学币内购充值功能，改动部分支付功能只能用学币以及一些些关键词文案(eg: 微信支付) 。
+
+就这样，2天后的凌晨再一次提交了审核。
+
+阿门，我们能做的都已经做了，希望这次一把过！
+
+
+
