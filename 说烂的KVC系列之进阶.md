@@ -1,7 +1,7 @@
 
 ### 说烂的KVC系列之进阶   
 
-#### KVC的集合运算符
+#### 一、KVC的集合运算符
 
 KVC中的集合运算符有以下三类：
 
@@ -123,10 +123,92 @@ KVC中的集合运算符有以下三类：
 
     验证@distinctUnionOfSets返回一个包含着NSSet对象的NSSet 莫名的报错。 隔天心情好了，再试下。
 
-#### KVC操作字典
+#### 二、KVC-字典与对象的转换
+
+使用 - (void)setValuesForKeysWithDictionary:(NSDictionary*)keyedValues;这样的方法批量赋值    
+使用 - (NSDictionary<NSString *, id> *)dictionaryWithValuesForKeys:(NSArray<NSString *> *)keys;这样的方法，给一个keys数组，返回一个包含key和value的字典
+     
+定义一个Book这样的model对象，为了实现对嵌套JSON的处理，我们需要重写 -(void)setValue:(id)value forKey:(NSString *)key 方法。为了解决对象属性和JSONkey不一致导致crash的问题，必须实现 -(void)setValue:(id)value forUndefinedKey:(NSString *)key方法和 - (id)valueForUndefinedKey:(NSString *)key 。 如下：
+```
+#import "Book.h"
+
+@interface Book ()
+@property (nonatomic,copy) NSString *bookId;
+@property (nonatomic,copy) NSString *bookName;
+
+@property (nonatomic,strong) Author *author;
+@end
+
+@implementation Book
+
+- (void)setValue:(id)value forKey:(NSString *)key {
+    
+    if([key isEqualToString:@"author"]){
+        if(_author) {
+            [_author setValuesForKeysWithDictionary:value];
+        }else {
+            _author = [[Author alloc] init];
+            [_author setValuesForKeysWithDictionary:value];
+        }
+    }else {
+        [super setValue:value forKey:key];
+    }
+    
+    if([key isEqualToString:@"id"]){
+        key = @"bookId";
+        [super setValue:value forKey:key];
+    }
+    
+}
+
+// 异常错误处理
+- (void)setValue:(id)value forUndefinedKey:(NSString *)key {
+    
+}
+
+- (id)valueForKey:(NSString *)key {
+    if([key isEqualToString:@"author"]) {
+        return @{@"name":_author.name};
+    }
+    return [super valueForKey:key];
+}
+
+// 异常错误处理
+- (id)valueForUndefinedKey:(NSString *)key {
+    return nil;
+}
+
+@end
+```
+
+实现字典与对象转换的过程：
+
+```
+
+NSDictionary *dictionary = @{@"bookId":@"1001",@"bookName":@"iOSBook",@"author":@{@"name":@"dengdeng"}};
+Book *book = [[Book alloc] init];
+[book setValuesForKeysWithDictionary:dictionary];
+    
+NSLog(@"编号：%@, 书名：%@ ,作者：%@",[book valueForKey:@"bookId"],[book valueForKey:@"bookName"],[book valueForKeyPath:@"author.name"]);
+[book setValue:@"PythonBook" forKey:@"bookName"];
+    
+NSDictionary *dict = [book dictionaryWithValuesForKeys:@[@"bookId",@"bookName",@"author"]];
+ NSLog(@"dictionaryWithValuesForKeys: %@",dict);
+
+观察打印结果正是我们希望的：
+
+2019-08-28 19:03:57.079664+0800 iOSTalks[37947:1071900] 编号：1001, 书名：iOSBook ,作者：dengdeng
+2019-08-28 19:04:00.959869+0800 iOSTalks[37947:1071900] dictionaryWithValuesForKeys: {
+    author =     {
+        name = dengdeng;
+    };
+    bookId = 1001;
+    bookName = PythonBook;
+}
+
+```
 
 
-
-#### KVC异常处理
+#### 三、KVC异常处理
 
 ####  
