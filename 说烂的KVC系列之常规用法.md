@@ -204,11 +204,14 @@ NSLog打印出的结果如下：
 
 #### 2、KVC取值的实现
 
-KVC在调用取值的方法时，方法查找的执行步骤同赋值如出一辙, 见下图：
+KVC在调用取值的方法时，如果是非集合(NSSet,NSArray)数据类型,方法查找的执行步骤同赋值如出一辙, 见下图：
 
 ![](https://github.com/doudoudie/iOSTalks/blob/master/iOSTalks/images/kvc_valuefor.png)
 
 具体的验证代码见[iOSTalks](https://github.com/doudoudie/iOSTalks/tree/master/iOSTalks)工程
+
+
+#### 2、KVC
 
 ### 参考
 
@@ -216,5 +219,4 @@ https://www.jianshu.com/p/351fde2a7cc9
 
 <br>
 <br>
-
 
