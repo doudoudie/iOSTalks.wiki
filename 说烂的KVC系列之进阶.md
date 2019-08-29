@@ -1,7 +1,7 @@
 
 ### 说烂的KVC系列之进阶   
 
-#### 一、KVC的集合运算符
+#### 一、KVC的集合操作符
 
 KVC中的集合运算符有以下三类：
 
@@ -73,7 +73,7 @@ KVC中的集合运算符有以下三类：
 
 ```
 
-3、数组/集体操作符：跟对象操作符很相似，只不过是在NSArray和NSSet所组成的集合中工作的。   
+3、数组操作符：跟对象操作符很相似，只不过是在NSArray和NSSet所组成的集合中工作的。   
    @unionOfArrays：返回一个数组，值由各个子数组的元素组成，不去重   
    @distinctUnionOfArrays：返回一个数组，值由各个子数组的元素组成，去重    
 
@@ -135,8 +135,10 @@ KVC中的集合运算符有以下三类：
 @interface Book ()
 @property (nonatomic,copy) NSString *bookId;
 @property (nonatomic,copy) NSString *bookName;
-
 @property (nonatomic,strong) Author *author;
+
+@property (nonatomic,strong) NSMutableArray<NSString *> *chapters;
+
 @end
 
 @implementation Book
@@ -184,7 +186,6 @@ KVC中的集合运算符有以下三类：
 实现字典与对象转换的过程：
 
 ```
-
 NSDictionary *dictionary = @{@"bookId":@"1001",@"bookName":@"iOSBook",@"author":@{@"name":@"dengdeng"}};
 Book *book = [[Book alloc] init];
 [book setValuesForKeysWithDictionary:dictionary];
@@ -208,7 +209,111 @@ NSDictionary *dict = [book dictionaryWithValuesForKeys:@[@"bookId",@"bookName",@
 
 ```
 
+#### 三、KVC集合属性操作
 
-#### 三、KVC异常处理
+```
 
+有序集合对应方法如下：
+ 
+-countOf<Key>//必须实现，对应于NSArray的基本方法count:2  -objectIn<Key>AtIndex:
+ 
+-<key>AtIndexes://这两个必须实现一个，对应于 NSArray 的方法 objectAtIndex: 和 objectsAtIndexes:
+ 
+-get<Key>:range://不是必须实现的，但实现后可以提高性能，其对应于 NSArray 方法 getObjects:range:
+ 
+-insertObject:in<Key>AtIndex:
+ 
+-insert<Key>:atIndexes://两个必须实现一个，类似于 NSMutableArray 的方法 insertObject:atIndex: 和 insertObjects:atIndexes:
+ 
+-removeObjectFrom<Key>AtIndex:
+ 
+-remove<Key>AtIndexes://两个必须实现一个，类似于 NSMutableArray 的方法 removeObjectAtIndex: 和 removeObjectsAtIndexes:
+ 
+-replaceObjectIn<Key>AtIndex:withObject:
+ 
+-replace<Key>AtIndexes:with<Key>:
+
+
+无序集合对应方法如下：
+ 
+-countOf<Key>//必须实现，对应于NSArray的基本方法count:
+ 
+-objectIn<Key>AtIndex:
+ 
+-<key>AtIndexes://这两个必须实现一个，对应于 NSArray 的方法 objectAtIndex: 和 objectsAtIndexes:
+ 
+-get<Key>:range://不是必须实现的，但实现后可以提高性能，其对应于 NSArray 方法 getObjects:range:
+ 
+-insertObject:in<Key>AtIndex:
+ 
+-insert<Key>:atIndexes://两个必须实现一个，类似于 NSMutableArray 的方法 insertObject:atIndex: 和 insertObjects:atIndexes:
+ 
+-removeObjectFrom<Key>AtIndex:
+ 
+-remove<Key>AtIndexes://两个必须实现一个，类似于 NSMutableArray 的方法 removeObjectAtIndex: 和 removeObjectsAtIndexes:
+ 
+-replaceObjectIn<Key>AtIndex:withObject:
+ 
+-replace<Key>AtIndexes:with<Key>:
+
+这些方法都是系统自动生成的，只要定义好他并实现就好了。
+
+-(id)objectInChaptersAtIndex:(NSUInteger)index {
+    return [self.chapters objectAtIndex:index];
+}
+
+-(NSUInteger)countOfChapters {
+    return self.chapters.count;
+}
+
+- (void)addChaptersObject:(NSString *)object {
+    [[self mutableArrayValueForKey:@"chapters"] addObject:object];
+}
+
+要用的时候直接这样调用就好了。
+
+[book addChaptersObject:@"五"];
+NSLog(@"%@",[book objectInChaptersAtIndex:0]);
+
+```
+
+至于为什么要这样做？为什么不直接向外暴露一个属性就完事 我想至少有2各方面的原因：
+1、分装性，方便了被调用且操作明了。   
+2、安全性，别人就不可以直接操作属性。
+
+
+#### 四、KVC键值验证和异常处理
+
+1、 属性验证
+    在调用 KVC 前可以先进行验证 key（keyPath） 和 value 的正确性，验证通过下面两个方法进行。验证方法默认实现返回 YES，可以通过重写对应的方法修改验证逻辑。
+    ps：验证方法需要我们手动调用，并不会在进行 KVC 的过程中自动调用。
+```
+Book *book = [[Book alloc] init];
+NSError *error;
+NSString *name = @"SwiftBook";
+if (![book validateValue:&name forKey:@"name" error:&error]) {
+    NSLog(@"%@", error);
+}
+```
+
+KVC还支持对单独属性做验证，可以通过定义validate<Key>:error:格式的方法，并在方法内部实现验证代码。这样写的好处就是可以自己写验证逻辑判断。
+
+2、KVC取值或赋值时，当未查找到对应的key或者keyPath，则会调用对应的异常方法。异常方法的默认实现，在异常发生时会抛出一个NSUndefinedKeyException的异常，并且应用程序Crash。在上面字典与对象的转换过程中，当字典的key多于对象属性时，就狠狠遇到Crash问题。
+
+我们可以重写下面两个方法，根据具体业务合理的处理KVC导致的异常：
+
+在取值时，未有对应的key：
+```
+- (nullable id)valueForUndefinedKey:(NSString *)key;
+```
+在赋值时，未有对应的key：
+```
+- (void)setValue:(nullable id)value forUndefinedKey:(NSString *)key;
+```
+当通过 KVC 给某个非对象的属性赋值为 nil 时，例如使用 setValue:forkey 给 int 或 float 类型属性赋为 nil 时，会抛出 NSInvalidArgumentException 的异常并崩溃。
+
+我们可以重写下面的方法，进行处理：
+```
+- (void)setNilValueForKey:(NSString *)key;
+```
 ####  
