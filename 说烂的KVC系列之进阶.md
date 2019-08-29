@@ -316,4 +316,5 @@ KVC还支持对单独属性做验证，可以通过定义validate<Key>:error:格
 ```
 - (void)setNilValueForKey:(NSString *)key;
 ```
-####  
+
+####  性能 应用KVC 性能好像不是很好
