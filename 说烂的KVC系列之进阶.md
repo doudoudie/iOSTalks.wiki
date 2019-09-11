@@ -322,7 +322,7 @@ KVC还支持对单独属性做验证，可以通过定义validate<Key>:error:格
 - (void)setNilValueForKey:(NSString *)key;
 ```
 
-3、KVC存在一个问题在于，因为传入的key或keyPath是一个字符串，这样很容易写错或者属性自身修改后字符串忘记修改，这样会导致Crash。
+3、KVC存在一个安全隐患，因为传入的key或keyPath是一个字符串，这样很容易写错或者属性自身修改后字符串忘记修改，这样会导致Crash。
 
 可以利用iOS的反射机制来规避这个问题，通过@selector()获取到方法的SEL，然后通过NSStringFromSelector()将SEL反射为字符串。这样在@selector()中传入方法名的过程中，编译器会有合法性检查，如果方法不存在或未实现会报黄色警告。   
 
