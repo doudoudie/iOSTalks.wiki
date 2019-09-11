@@ -42,6 +42,9 @@ KVC中的集合运算符有以下三类：
    2019-08-28 15:19:20.778418+0800 iOSTalks[33074:896644] count 5
 
 ```
+
+如果在集合对象中操作的属性，本来就是NSNumber类型，则可以像下面这样，直接用self代表值自身。
+
 2、对象操作符：  
    @unionOfObjects：返回指定属性的值的数组，不去重   
    @distinctUnionOfObjects：返回指定属性去重后的值的数组  
@@ -328,4 +331,3 @@ KVC还支持对单独属性做验证，可以通过定义validate<Key>:error:格
 ```
 [self valueForKey:NSStringFromSelector(@selector(getBookName))];
 ```
-####  性能 应用KVC 性能好像不是很好
