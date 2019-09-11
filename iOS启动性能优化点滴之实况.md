@@ -1,5 +1,7 @@
 ### iOS启动性能优化点滴之实况
 
+先理清思路，后逐步优化
+
 #### 项目现状. 
 启动时间 长达6s之久 <br>
 
@@ -16,3 +18,9 @@
 4、相同的代码整合 <br>
 5、整合applicationWillFinishLaunching之后的调用 <br>
 6、优化rootViewController加载 <br>
+7、优化启动时无效或者重复的请求 (同样可以把不相干的请求后置到app启动以后) <br>
+
+
+
+
+
