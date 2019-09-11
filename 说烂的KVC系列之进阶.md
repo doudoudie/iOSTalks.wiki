@@ -277,12 +277,12 @@ NSLog(@"%@",[book objectInChaptersAtIndex:0]);
 
 ```
 
-至于为什么要这样做？为什么不直接向外暴露一个属性就完事 我想至少有2各方面的原因：
+至于为什么要这样做？为什么不直接向外暴露一个属性就完事 我想至少有2各方面的原因：<br>
 1、分装性，方便了被调用且操作明了。   
 2、安全性，别人就不可以直接操作属性。
 
 
-#### 四、KVC键值验证和异常处理
+#### 四、KVC键值验证和异常处理以及安全性检查
 
 1、 属性验证
     在调用 KVC 前可以先进行验证 key（keyPath） 和 value 的正确性，验证通过下面两个方法进行。验证方法默认实现返回 YES，可以通过重写对应的方法修改验证逻辑。
@@ -298,15 +298,17 @@ if (![book validateValue:&name forKey:@"name" error:&error]) {
 
 KVC还支持对单独属性做验证，可以通过定义validate<Key>:error:格式的方法，并在方法内部实现验证代码。这样写的好处就是可以自己写验证逻辑判断。
 
-2、KVC取值或赋值时，当未查找到对应的key或者keyPath，则会调用对应的异常方法。异常方法的默认实现，在异常发生时会抛出一个NSUndefinedKeyException的异常，并且应用程序Crash。在上面字典与对象的转换过程中，当字典的key多于对象属性时，就狠狠遇到Crash问题。
+2、KVC取值或赋值时，当未查找到对应的key或者keyPath，则会调用对应的异常方法。   
+异常方法的默认实现，在异常发生时会抛出一个NSUndefinedKeyException的异常，并且应用程序Crash。   
+在上面字典与对象的转换过程中，当字典的key多于对象属性时，就狠狠遇到Crash问题。 
 
 我们可以重写下面两个方法，根据具体业务合理的处理KVC导致的异常：
 
-在取值时，未有对应的key：
+在取值时，没有对应的key：
 ```
 - (nullable id)valueForUndefinedKey:(NSString *)key;
 ```
-在赋值时，未有对应的key：
+在赋值时，没有对应的key：
 ```
 - (void)setValue:(nullable id)value forUndefinedKey:(NSString *)key;
 ```
@@ -317,4 +319,13 @@ KVC还支持对单独属性做验证，可以通过定义validate<Key>:error:格
 - (void)setNilValueForKey:(NSString *)key;
 ```
 
+3、KVC存在一个问题在于，因为传入的key或keyPath是一个字符串，这样很容易写错或者属性自身修改后字符串忘记修改，这样会导致Crash。
+
+可以利用iOS的反射机制来规避这个问题，通过@selector()获取到方法的SEL，然后通过NSStringFromSelector()将SEL反射为字符串。这样在@selector()中传入方法名的过程中，编译器会有合法性检查，如果方法不存在或未实现会报黄色警告。   
+
+这样唯一的麻烦是需要提前定义好@selector()中要传入的方法名，不然会被检查出未定义。但好处就是安全。
+
+```
+[self valueForKey:NSStringFromSelector(@selector(getBookName))];
+```
 ####  性能 应用KVC 性能好像不是很好
