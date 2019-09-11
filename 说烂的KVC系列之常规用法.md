@@ -210,6 +210,9 @@ KVC在调用取值的方法时,方法查找的执行步骤同赋值如出一辙,
 
 具体的验证代码见[iOSTalks](https://github.com/doudoudie/iOSTalks/tree/master/iOSTalks)工程
 
+### KVC性能
+
+据上KVC的实现原理，我们可以看出KVC的性能并不如直接访问属性快，虽然这个性能消耗是微乎其微的。所以在使用KVC的时候，建议最好不要手动设置属性的setter、getter，这样会导致搜索步骤变长。
 
 ### 参考
 
@@ -217,4 +220,3 @@ https://www.jianshu.com/p/351fde2a7cc9
 
 <br>
 <br>
-
