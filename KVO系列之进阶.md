@@ -18,6 +18,11 @@ kVC的实现原理<br>
 
 ### 三、容器对象的监听
 
+ 1、使用 mutableArrayValueForKey:
+
+  [[self.selectedsArr mutableArrayValueForKey:@"selecteds"] addObject:]];
+
+ 2、 遵从属性的 KVC 规则，实现对应操作的方法。
+
 
 ### 四、属性关联的监听
-
