@@ -4,14 +4,14 @@
 其中的缘由和心酸容我一一道来。
 
 ### 项目背景
-我们做的是垂直领域的产品，所以也夹杂着一些社交的功能。虽然说不是纯社交，但其中的戏份也是相当的足，可谓是集主流产品的社交功能于一身。除了基本的IM功能，还有社区打赏、直播、精品课堂、圈子会员等等。
+我们做的是垂直领域的产品，所以也夹杂着一些社交的功能。虽然说不是纯社交，但其中的戏份也是相当的足，可谓是集主流产品的社交功能于一身。除了基本的IM功能，还有社区打赏、直播、课堂、会员等等。
 
 在我们的平台存在着一种叫“学币”的虚拟的币, ta可以在我们的平台内部通过一些社交属性来流通转换。
 
 打赏：所以在社区里，你可以用学币打赏别人，也可以用学币来定向(在社区@具体的其他用户)提问。<br>
 直播：你也可以用学币来支付一场收费直播。当然，你也可以直接微信支付这场收费直播。<br>
-精品课堂：类似其他产品讲堂的概念，直播+图文的互动方式。也是收费功能，学币和微信两种支付方式。<br>
-圈子会员：圈子类似于钉钉这种有组织结构的交流群。 有些圈子的圈主设置了进圈需要按周期收费的。这个更狠: 直接只支持微信支付，产品的理由是要给圈主提现，而我们学币是不支持提现的，最多最多是在我们的学币商城里兑换给礼品。可我们学币商城对接的是jd商城, iPhoneX都兑的妥妥的 <br>
+课堂：类似其他产品讲堂的概念，直播+图文的互动方式。也是收费功能，学币和微信两种支付方式。<br>
+会员：会员等级费用，不同会员等级可能享受的服务不同。也是学币和微信两种支付方式 <br>
 
 基于以上的社交元素, 学币不能只出不进呀，对了，我们还提供有充值功能：学币充值。当然前期也是直接微信充值咯。 细说还有一种学币的来源就是：平台搞活动，参与者根据活动规则会有一定的学币奖励。
 
@@ -329,7 +329,129 @@ App Review Board
 阿门，我们能做的都已经做了，希望这次一把过！
 
 
+然而，还是没能那么幸运的过审。
+
 #### 第七次被拒： 8月30 <br>
+
+苹果给出的拒绝的理由：
+```
+Guideline 2.3.1 - Performance
+
+We discovered that your app contains hidden features.
+
+The next submission of this app may require a longer review time, and this app will not be eligible for an expedited review until this issue is resolved.
+
+Next Steps
+
+- Review the Performance section of the App Store Review Guidelines.
+- Ensure your app is compliant with all sections of the App Store Review Guidelines and the Terms & Conditions of the Apple Developer Program.
+- Once your app is fully compliant, resubmit your app for review.
+
+Submitting apps designed to mislead or harm customers or evade the review process may result in the termination of your Apple Developer Program account. Review the Terms & Conditions of the Apple Developer Program to learn more about our policies regarding termination.
+
+Guideline 3.1.1 - Business - Payments - In-App Purchase
+
+We noticed that your app or its metadata enables the purchase of content, services, or functionality in the app by means other than the in-app purchase API, which is not appropriate for the App Store.
+
+Specifically, we noticed your app contains code-level supports for external payment mechanisms. It would be appropriate to remove all non-IAP payment content/reference, including webview-based payment features, before resubmission.
+
+Next Steps
+
+While the payment system that you have included may conduct the transaction outside of the app, if the purchasable content, functionality, or services are intended to be used in the app, they must be purchased using in-app purchase, within the app - unless it is of the type referenced in guideline 3.1.3 of the App Store Review Guidelines.
+
+In-App Purchase
+
+It may be appropriate to revise your app to use the in-app purchase API to provide content purchasing functionality.
+
+In-app purchase provides several benefits, including:
+
+- The flexibility to support a variety of business models.
+- Impacting your app ranking by consolidating your sales to one app rather than distributing them across multiple apps.
+- An effective marketing vehicle to drive additional sales of new content.
+
+For information on in-app purchase, please refer to the following documentation:
+
+In-App Purchase for Developers
+
+In-App Purchase Programming Guide
+
+For step-by-step instructions on in-app purchase creation within App Store Connect, refer to App Store Connect Help.
+```
+
+说我们有webview的支付特性，然后我们迅速又开始朝着这个方向排查。
+因为我应用内确实有个轻应用功能，就是把H5的代码打包到应用沙盒内, 然后在沙盒内打开。我们误以为是这里的H5代码里有包含支付的代码，排查发现没有。摸不着头脑的我们无从下手了，只能又从一些关键字下手，被动的改吧改吧， 因为完全两夜一抹黑，不知道是哪里出了问题。
+
+改了一些以后就又提交审核了。 虽然也改了也提交了, 但是因为不知道根本原因所在，心里那个不踏实呀。
+
+果然，一个多礼拜后的9.9号又被打了回来。
 
 #### 第八次被拒： 9月9 <br>
 
+这次打回的理由和上次是一样的。 说我们工程有webview的支付特性。 这下我们不淡定了， 因为我们实在是找不出哪里再有这样的东东了。
+跟总结协商一下，改是改不动了，也不知道怎么改了。 能不能申诉一下，让他们告知下我们，具体哪里还有违规？
+
+我们列了一下我们最近的改动：1、2、3、4、5、6等等给到他们，说我们改动了这么多,希望贵方能抽出时间，指点一下具体的原因，或者是误解，或者是我们有没有留意到的细节，我们可以做出相应的解释和沟通，如果是我方原因，也快速做出整改。委婉的表达，由于我们的代码不规范导致多次提交审核，给贵方带来不便，深表歉意。
+
+果然，一天后苹果给了回复：
+
+```
+Hello,
+
+Thank you for your reply. Your app’s review will require additional time as we take this new information into account. We do not require any further information about your app at this time.
+
+Once we have thoroughly reviewed your app, we will either contact you in Resolution Center to communicate any issues found, or your app will be approved.
+
+Best regards,
+
+App Store Review
+```
+
+说有问题将在解决中心联系通知我们。 这个就有点小兴奋了。
+
+终于在煎熬的过了2天后，又收到了苹果给我的回复：
+```
+Hello,
+
+We are writing to let you know the appeal results for your app, 医生圈-真实的医生家园.
+
+The App Review Board evaluated your app and determined that the original rejection feedback is valid.
+
+Specifically, it would be appropriate to remove any and all third party payment integration, including external payment frameworks, SDK’s, such as payments within an external webview in the app, such as this app’s [GreatVideoDetailVC payUrl] and [QAMediaQuestionPayAnswerListCell webView] methods before resubmitting for review.
+
+Please note that all appeal results are final. We encourage you to review the previous rejection correspondence for this app, make the necessary changes to bring it into compliance with the App Store Review Guidelines, and resubmit it for review.
+
+Best regards,
+Eden
+App Review Board
+```
+
+意思是说我们的[GreatVideoDetailVC payUrl]和[QAMediaQuestionPayAnswerListCell webView]是有web支付的。
+
+这个时候刚好是中秋放假。我赶忙来到公司查找他们给的提示：
+
+1、 要被总监骂死的，这有还真有一个请求url通过webview来支付的。没办法，要怪只能怪自己没有排查出问题来，只能按着规范来，把这里支付的功能给去掉了。
+2、 这个cell的这个webView属性，他根本就不是一个真webView，属性类型尽然是个uiview，可气的是属性命名叫了个webView。类里面也没有任何webview的代码。出于无奈，这个属性命随便换一个，只要不是webView就好。
+
+综上两点猜测： 
+1、苹果审核在这个时候也是瞎几吧猜，只不过是他们审核的多了，瞎几吧猜也有经验了。 刚好我们的第一点硬生生的被猜中了。
+2、貌似他们检测代码，也是只能坚持.h文件的代码，因为我们其他地方的.m文件里，也可能有疑似他们猜测的违规命名，但是没有被指出。
+
+修改了上面两点以及其他一些我们认为可能被他们猜中的命名外， 又双叒提交一次审核。此时已是9.14号
+
+时间在一天天飞逝....
+
+9.23号 app进入in review状态... 又开始了胆战心惊中....
+
+9.25号 早上8点一刻的时候 终终终于 我们的App审核通过了。
+
+我一连发了好几个钉钉消息, 告诉大家我们的App审核通过。 
+
+
+
+
+
+
+
+
+
+ 
