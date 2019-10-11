@@ -13,8 +13,14 @@
    6、多代理回调
    7、js桥回调
    8、webview高度回调
-   9、webview上次看到哪里的滚动
+   9、webview记录上一次浏览位置
+   10、页面加载进度条
+   11、 顶部导航（类似微信的返回、关闭等）& 底部toolbar（仿浏览器）
+   12、支持唤起appstore下载
+   13、
 
+
+https://www.jianshu.com/p/a9087a07f671
 
 
 
